@@ -1,0 +1,351 @@
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bot,
+  Code2,
+  FileSearch,
+  FolderTree,
+  Globe,
+  GraduationCap,
+  Mail,
+  MessageCircleQuestion,
+  MessagesSquare,
+  Quote,
+  RefreshCw,
+} from "lucide-react";
+import type { ReactNode } from "react";
+import { ChatPreview } from "@/components/chat-preview";
+import { ContactForm } from "@/components/contact-form";
+import { Badge, ButtonLink, Card, Eyebrow, IconTile, SectionHeading } from "@/components/ui";
+import { PARTNERS, PORTAL_URL, SALES_EMAIL } from "@/lib/config";
+
+export default function Home() {
+  return (
+    <>
+      <Hero />
+      <Solutions />
+      <HowItWorks />
+      <Customers />
+      <GetStarted />
+      <Contact />
+    </>
+  );
+}
+
+function Section({ id, className, children }: { id?: string; className?: string; children: ReactNode }) {
+  return (
+    <section id={id} className={`mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-6 ${className ?? ""}`}>
+      {children}
+    </section>
+  );
+}
+
+function Hero() {
+  const partner = PARTNERS[0];
+  return (
+    <Section className="grid items-center gap-16 pt-16 pb-16 sm:pt-24 lg:grid-cols-[1.1fr_1fr] lg:pt-28">
+      <div className="text-center lg:text-left">
+        <Eyebrow className="animate-rise">Vinaiak AI · AI for education</Eyebrow>
+        <h1 className="animate-rise mt-6 font-serif text-5xl leading-[1.05] text-white sm:text-7xl">
+          An assistant that knows your institution <em className="text-violet-300">inside out</em>.
+        </h1>
+        <p className="animate-rise mx-auto mt-6 max-w-xl text-[17px] leading-8 text-zinc-400 lg:mx-0">
+          Vinaiak builds AI for schools, colleges and their students: assistants that answer from
+          your own pages, mentors that help students learn, and software made for what you need.
+        </p>
+        <div className="animate-rise mt-10 flex flex-wrap justify-center gap-3 lg:justify-start">
+          <ButtonLink href={PORTAL_URL} variant="primary" size="lg">
+            Get started
+            <ArrowRight className="size-4" />
+          </ButtonLink>
+          <ButtonLink href="/#contact" size="lg">
+            Talk to us
+          </ButtonLink>
+        </div>
+        {partner && (
+          <p className="animate-rise mt-6 text-sm text-zinc-500">
+            See it live at{" "}
+            <a
+              href={partner.url}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-0.5 text-zinc-300 underline decoration-white/20 underline-offset-4 transition hover:text-white"
+            >
+              {partner.name}
+              <ArrowUpRight className="size-3.5" />
+            </a>
+            , our premium partner.
+          </p>
+        )}
+      </div>
+      <div className="animate-float">
+        <ChatPreview />
+      </div>
+    </Section>
+  );
+}
+
+const SOLUTIONS = [
+  {
+    icon: MessagesSquare,
+    title: "AI assistants for schools and institutions",
+    body: "A chatbot on your website that answers students, parents and staff around the clock, from your own pages and documents, and takes routine questions off your office's desk.",
+    cta: { href: PORTAL_URL, label: "Get started" },
+  },
+  {
+    icon: GraduationCap,
+    title: "AI mentors for students",
+    body: "Personalised help for every student: tutoring, homework help and career guidance, shaped to how each one learns.",
+    cta: { href: "/#contact", label: "Meet the mentor" },
+  },
+  {
+    icon: Code2,
+    title: "AI software, made for you",
+    body: "From custom chatbots to learning tools and automated admin work, we build AI around your institution's own needs.",
+    cta: { href: "/#contact", label: "Get a quote" },
+  },
+];
+
+function Solutions() {
+  return (
+    <Section id="solutions" className="py-20">
+      <SectionHeading
+        eyebrow="Solutions"
+        title={
+          <>
+            AI that works for your <em className="text-violet-300">whole</em> campus
+          </>
+        }
+      >
+        Better answers for visitors, more time for staff, and a mentor for every student.
+      </SectionHeading>
+      <div className="mt-14 grid gap-4 md:grid-cols-3">
+        {SOLUTIONS.map(({ icon: Icon, title, body, cta }) => (
+          <Card key={title} className="flex flex-col p-7">
+            <IconTile>
+              <Icon className="size-5" />
+            </IconTile>
+            <h3 className="mt-6 text-lg font-medium text-zinc-100">{title}</h3>
+            <p className="mt-3 flex-1 text-sm leading-6 text-zinc-400">{body}</p>
+            <a
+              href={cta.href}
+              className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-violet-300 transition hover:text-violet-200"
+            >
+              {cta.label}
+              <ArrowRight className="size-3.5" />
+            </a>
+          </Card>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+const STEPS = [
+  {
+    title: "Create your organisation",
+    body: "Sign in to the training portal with Google and name your organisation. Pick a credit pack and it's live the moment you pay.",
+  },
+  {
+    title: "Teach it what you know",
+    body: "Write pages, or import them from your website. PDFs and images in them are read too. File them under topics, the way your people look for them.",
+  },
+  {
+    title: "Put it on your site",
+    body: "One line of code adds the chatbot to any site. It answers visitors from your pages and shows where each answer came from.",
+  },
+];
+
+const FEATURES = [
+  {
+    icon: FileSearch,
+    title: "PDFs and images understood",
+    body: "Images and PDFs in your pages are read and described, so what's in them becomes answers too.",
+  },
+  {
+    icon: Globe,
+    title: "Import from the web",
+    body: "Bring in any public page as editable text, then file it under the right topic.",
+  },
+  {
+    icon: RefreshCw,
+    title: "Kept up to date",
+    body: "Watch a page on the web and it's checked every hour; when it changes, so does what your assistant knows.",
+  },
+  {
+    icon: Quote,
+    title: "Answers with sources",
+    body: "Answers cite the pages they came from, so visitors can check them for themselves.",
+  },
+  {
+    icon: MessageCircleQuestion,
+    title: "Learns what's missing",
+    body: "Questions it couldn't answer come back to you, so you know exactly what to add next.",
+  },
+  {
+    icon: Bot,
+    title: "Trained by an AI agent, if you like",
+    body: "Give an AI agent an API key, and it can write and organise your pages for you.",
+  },
+];
+
+function HowItWorks() {
+  return (
+    <Section id="how-it-works" className="py-20">
+      <SectionHeading
+        eyebrow="How it works"
+        title={
+          <>
+            From your pages to your website, in <em className="text-violet-300">three steps</em>
+          </>
+        }
+      >
+        You teach it in the training portal. It reads what you save at once, and answers from it.
+      </SectionHeading>
+      <ol className="mt-14 grid gap-4 md:grid-cols-3">
+        {STEPS.map((step, i) => (
+          <li key={step.title}>
+            <Card className="h-full p-7">
+              <div className="font-serif text-5xl text-violet-300/80">{i + 1}</div>
+              <h3 className="mt-4 text-lg font-medium text-zinc-100">{step.title}</h3>
+              <p className="mt-3 text-sm leading-6 text-zinc-400">{step.body}</p>
+            </Card>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {FEATURES.map(({ icon: Icon, title, body }) => (
+          <div
+            key={title}
+            className="flex gap-4 rounded-3xl border border-white/[0.07] bg-white/[0.025] p-6 backdrop-blur"
+          >
+            <IconTile>
+              <Icon className="size-5" />
+            </IconTile>
+            <div>
+              <h3 className="font-medium text-zinc-100">{title}</h3>
+              <p className="mt-1.5 text-sm leading-6 text-zinc-400">{body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-10 flex justify-center">
+        <ButtonLink href={PORTAL_URL} variant="ghost">
+          <FolderTree className="size-4" />
+          Open the training portal
+          <ArrowRight className="size-4" />
+        </ButtonLink>
+      </div>
+    </Section>
+  );
+}
+
+function Customers() {
+  const partner = PARTNERS[0];
+  return (
+    <Section id="customers" className="py-20">
+      <SectionHeading
+        eyebrow="Customers"
+        title={
+          <>
+            Already at work in <em className="text-violet-300">classrooms</em> and campuses
+          </>
+        }
+      />
+      <div className="mt-14 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
+        <Card className="relative flex flex-col overflow-hidden p-8 sm:p-10">
+          <div aria-hidden className="section-glow absolute inset-0 -z-10" />
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone="violet">Premium partner</Badge>
+            <Badge>AI assistant</Badge>
+          </div>
+          <h3 className="mt-6 font-serif text-3xl text-white sm:text-4xl">
+            Birla Institute of Technology, Mesra
+          </h3>
+          <p className="mt-4 max-w-xl text-[15px] leading-7 text-zinc-400">
+            Our AI assistant streamlined communication between students, parents and the
+            administration, with faster responses and improved satisfaction.
+          </p>
+          {partner && (
+            <ButtonLink href={partner.url} newTab className="mt-8 self-start lg:mt-auto">
+              See it live
+              <ArrowUpRight className="size-4" />
+            </ButtonLink>
+          )}
+        </Card>
+        <div className="grid gap-4">
+          <Card className="p-7">
+            <Badge tone="sky">AI mentor</Badge>
+            <h3 className="mt-4 text-lg font-medium text-zinc-100">SBPS Ranchi</h3>
+            <p className="mt-2 text-sm leading-6 text-zinc-400">
+              Our AI mentoring programme helped high-school students improve their grades, with
+              tutoring and guidance shaped to how each of them learns.
+            </p>
+          </Card>
+          <Card className="p-7">
+            <Badge tone="emerald">Custom software</Badge>
+            <h3 className="mt-4 text-lg font-medium text-zinc-100">A university</h3>
+            <p className="mt-2 text-sm leading-6 text-zinc-400">
+              We built AI that automated course registration, advising and feedback collection,
+              making its administration more efficient.
+            </p>
+          </Card>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+function GetStarted() {
+  return (
+    <Section className="py-8">
+      <Card className="relative overflow-hidden px-6 py-16 text-center sm:px-12">
+        <div aria-hidden className="section-glow absolute inset-0 -z-10" />
+        <h2 className="mx-auto max-w-2xl font-serif text-4xl leading-[1.1] text-white sm:text-5xl">
+          Give every visitor an answer, <em className="text-violet-300">any hour</em>.
+        </h2>
+        <p className="mx-auto mt-4 max-w-lg text-[16px] leading-7 text-zinc-400">
+          Pay only for what your assistant uses, with credits that carry over.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <ButtonLink href={PORTAL_URL} variant="primary" size="lg">
+            Get started
+            <ArrowRight className="size-4" />
+          </ButtonLink>
+          <ButtonLink href="/pricing" size="lg">
+            See pricing
+          </ButtonLink>
+        </div>
+      </Card>
+    </Section>
+  );
+}
+
+function Contact() {
+  return (
+    <Section id="contact" className="grid gap-12 py-20 lg:grid-cols-[1fr_1.3fr]">
+      <div>
+        <Eyebrow>Contact</Eyebrow>
+        <h2 className="mt-5 font-serif text-4xl leading-[1.1] text-white sm:text-5xl">
+          Let&apos;s talk about your <em className="text-violet-300">institution</em>
+        </h2>
+        <p className="mt-4 max-w-md text-[16px] leading-7 text-zinc-400">
+          Want a plan of your own as a premium partner, a mentor for your students, or software
+          built for you? Tell us what you need, and we&apos;ll get back to you.
+        </p>
+        <a
+          href={`mailto:${SALES_EMAIL}`}
+          className="mt-8 inline-flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-zinc-200 transition hover:border-white/20"
+        >
+          <IconTile size="size-9">
+            <Mail className="size-4" />
+          </IconTile>
+          {SALES_EMAIL}
+        </a>
+      </div>
+      <Card className="p-6 sm:p-8">
+        <ContactForm />
+      </Card>
+    </Section>
+  );
+}

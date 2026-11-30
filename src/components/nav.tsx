@@ -1,0 +1,101 @@
+"use client";
+
+import clsx from "clsx";
+import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { PORTAL_URL } from "@/lib/config";
+import { ButtonLink, Logo } from "./ui";
+
+const LINKS = [
+  { href: "/#solutions", label: "Solutions" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#customers", label: "Customers" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/#contact", label: "Contact" },
+];
+
+export function Nav() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-zinc-950/60 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
+        <Link href="/" onClick={close} className="flex items-center gap-2.5">
+          <Logo className="size-7" />
+          <span className="text-[15px] font-semibold tracking-tight text-white">
+            Vinaiak <span className="font-normal text-zinc-500">AI</span>
+          </span>
+        </Link>
+        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+          {LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={clsx(
+                "rounded-full px-3 py-1.5 text-sm transition",
+                pathname === link.href
+                  ? "bg-white/[0.08] text-white"
+                  : "text-zinc-400 hover:text-zinc-100",
+              )}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="ml-auto flex items-center gap-2">
+          <div className="hidden sm:block">
+            <ButtonLink href={PORTAL_URL} variant="ghost" size="sm">
+              Sign in
+            </ButtonLink>
+          </div>
+          <ButtonLink href={PORTAL_URL} variant="primary" size="sm">
+            Get started
+          </ButtonLink>
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? "Close the menu" : "Open the menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="rounded-full p-2 text-zinc-400 transition hover:bg-white/[0.06] hover:text-zinc-100 md:hidden"
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
+      </div>
+      {open && (
+        <nav
+          id="mobile-menu"
+          aria-label="Main"
+          className="animate-rise border-t border-white/[0.06] px-4 pt-2 pb-4 md:hidden"
+        >
+          {LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={close}
+              className={clsx(
+                "block rounded-xl px-3 py-2.5 text-[15px] transition",
+                pathname === link.href
+                  ? "bg-white/[0.08] text-white"
+                  : "text-zinc-300 hover:bg-white/[0.04]",
+              )}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <a
+            href={PORTAL_URL}
+            className="block rounded-xl px-3 py-2.5 text-[15px] text-zinc-300 transition hover:bg-white/[0.04] sm:hidden"
+          >
+            Sign in
+          </a>
+        </nav>
+      )}
+    </header>
+  );
+}

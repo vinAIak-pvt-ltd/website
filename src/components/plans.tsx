@@ -1,0 +1,158 @@
+"use client";
+
+import clsx from "clsx";
+import { ArrowRight, Check, CloudOff, Gift } from "lucide-react";
+import { useEffect, useState } from "react";
+import { PORTAL_URL, SALES_EMAIL } from "@/lib/config";
+import { bestValue, count, fetchPlans, per100, rupees, type Plan } from "@/lib/pricing";
+import { Badge, ButtonLink, buttonClass, Card } from "./ui";
+
+/**
+ * The packs on sale. `initial` is what the build read; the browser reads them again, so a price
+ * changed since shows. If that fails, what the build read stays.
+ */
+export function Plans({ initial }: { initial: Plan[] | null }) {
+  const [plans, setPlans] = useState(initial);
+  const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let current = true;
+    fetchPlans().then(
+      (plans) => {
+        if (!current) return;
+        setPlans(plans);
+        setError(null);
+      },
+      (e: unknown) => {
+        if (current) setError(e instanceof Error ? e.message : String(e));
+      },
+    );
+    return () => {
+      current = false;
+    };
+  }, [attempt]);
+
+  if (!plans) {
+    if (error) {
+      return (
+        <Card className="flex flex-col items-center px-6 py-14 text-center">
+          <CloudOff className="size-6 text-zinc-500" />
+          <h3 className="mt-4 text-lg font-medium text-white">Couldn&apos;t load the prices</h3>
+          <p className="mt-2 max-w-md text-sm leading-6 text-zinc-400">
+            {error} Try again, or write to{" "}
+            <a href={`mailto:${SALES_EMAIL}`} className="text-violet-300 hover:text-violet-200">
+              {SALES_EMAIL}
+            </a>
+            .
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setError(null);
+              setAttempt(attempt + 1);
+            }}
+            className={buttonClass({ className: "mt-6" })}
+          >
+            Try again
+          </button>
+        </Card>
+      );
+    }
+    return (
+      <div className="grid gap-4 md:grid-cols-3" aria-busy="true" aria-label="Loading the prices">
+        {[0, 1, 2].map((i) => (
+          <Card key={i} className="h-[26rem] animate-pulse p-7">
+            <div className="h-3 w-20 rounded-full bg-white/10" />
+            <div className="mt-6 h-10 w-32 rounded-xl bg-white/10" />
+            <div className="mt-3 h-3 w-24 rounded-full bg-white/[0.06]" />
+          </Card>
+        ))}
+      </div>
+    );
+  }
+
+  if (plans.length === 0) {
+    return (
+      <Card className="px-6 py-14 text-center text-sm text-zinc-400">
+        No packs are on sale right now.{" "}
+        <a href={`mailto:${SALES_EMAIL}`} className="text-violet-300 hover:text-violet-200">
+          Write to us
+        </a>{" "}
+        for a plan.
+      </Card>
+    );
+  }
+
+  const best = bestValue(plans);
+  return (
+    <div
+      className={clsx(
+        "grid gap-4",
+        plans.length === 2 && "md:grid-cols-2",
+        plans.length >= 3 && "md:grid-cols-3",
+      )}
+    >
+      {plans.map((plan) => (
+        <PlanCard key={plan.plan_id} plan={plan} best={plan.plan_id === best} />
+      ))}
+    </div>
+  );
+}
+
+function PlanCard({ plan, best }: { plan: Plan; best: boolean }) {
+  return (
+    <Card
+      className={clsx(
+        "relative flex flex-col p-7",
+        best && "border-violet-400/40 shadow-[0_30px_90px_-30px_rgb(124_58_237/0.6)]",
+      )}
+    >
+      {best && (
+        <div
+          aria-hidden
+          className="absolute inset-x-8 -top-px h-px bg-linear-to-r from-transparent via-violet-400 to-transparent"
+        />
+      )}
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="text-[13px] font-medium tracking-wide text-violet-300 uppercase">
+          {plan.name}
+        </h3>
+        {best && <Badge tone="violet">Best value</Badge>}
+      </div>
+      <div className="mt-5 font-serif text-5xl text-white">{rupees(plan.price_paise)}</div>
+      <div className="mt-2 text-sm text-zinc-300">{count(plan.credits)} credits</div>
+      <div className="mt-1 text-[13px] text-zinc-500">{per100(plan)} per 100 credits</div>
+
+      <ul className="mt-7 flex-1 space-y-3 border-t border-white/[0.06] pt-6 text-sm">
+        {plan.bonus > 0 && (
+          <li className="flex gap-3 text-emerald-300">
+            <Gift className="mt-0.5 size-4 shrink-0" />
+            <span>
+              + {count(plan.bonus)} bonus credits when you create a new organisation with it
+            </span>
+          </li>
+        )}
+        {plan.details.map((line) => (
+          <li key={line} className="flex gap-3 text-zinc-300">
+            <Check className="mt-0.5 size-4 shrink-0 text-violet-300" />
+            <span>{line}</span>
+          </li>
+        ))}
+        <li className="flex gap-3 text-zinc-300">
+          <Check className="mt-0.5 size-4 shrink-0 text-violet-300" />
+          <span>Credits carry over, and add to what you have left</span>
+        </li>
+      </ul>
+
+      <ButtonLink
+        href={PORTAL_URL}
+        variant={best ? "primary" : "secondary"}
+        className="mt-8 w-full"
+      >
+        Get started
+        <ArrowRight className="size-4" />
+      </ButtonLink>
+    </Card>
+  );
+}

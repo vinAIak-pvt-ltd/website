@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-instrument-serif);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #09090b;
+  color: #e4e4e7;
+}
+
+::selection {
+  background: rgb(139 92 246 / 0.4);
+}
+
+/* The glow behind every page. */
+.backdrop-glow {
+  background:
+    radial-gradient(60rem 30rem at 15% -10%, rgb(124 58 237 / 0.18), transparent 60%),
+    radial-gradient(50rem 26rem at 95% 0%, rgb(14 165 233 / 0.12), transparent 60%),
+    radial-gradient(40rem 30rem at 50% 110%, rgb(244 114 182 / 0.06), transparent 60%);
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+}
+
+/* A section's own glow, behind its middle. */
+.section-glow {
+  background: radial-gradient(40rem 20rem at 50% 50%, rgb(124 58 237 / 0.14), transparent 70%);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-rise {
+  animation: rise 0.35s ease-out both;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-rise,
+  .animate-float {
+    animation: none;
+  }
+}
