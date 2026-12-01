@@ -43,6 +43,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full font-sans">
         <Site>{children}</Site>
+        {/* The demo org's chatbot, for the portal's tutorial. */}
+        <script src="https://chatbot.vinaiak.com/public/demo/link.js" async />
       </body>
     </html>
   );
