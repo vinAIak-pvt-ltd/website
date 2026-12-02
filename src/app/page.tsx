@@ -170,7 +170,7 @@ const FEATURES = [
   {
     icon: RefreshCw,
     title: "Kept up to date",
-    body: "Watch a page on the web and it's checked every hour; when it changes, so does what your assistant knows.",
+    body: "Watch a page on the web and it's checked in turn, every half hour; when it changes, so does what your assistant knows.",
   },
   {
     icon: Quote,

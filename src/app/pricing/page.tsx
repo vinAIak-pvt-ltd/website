@@ -128,7 +128,7 @@ const PAID = [
 const INCLUDED = [
   { icon: Server, title: "Hosting the portal and the chatbot" },
   { icon: Globe, title: "Importing pages from the web" },
-  { icon: Clock, title: "Hourly checks of the pages you watch" },
+  { icon: Clock, title: "Watchers that check your pages every half hour" },
   { icon: Ban, title: "No subscription, setup fee or contract" },
 ];
 
