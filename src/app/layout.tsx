@@ -21,13 +21,13 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL("https://vinaiak.com"),
   title: {
-    default: "Vinaiak AI · AI for education",
+    default: "Vinaiak AI · Solutions for enterprises",
     template: "%s · Vinaiak AI",
   },
   description: DESCRIPTION,
   openGraph: {
     siteName: "Vinaiak AI",
-    title: "Vinaiak AI · AI for education",
+    title: "Vinaiak AI · Solutions for enterprises",
     description: DESCRIPTION,
     url: "/",
     type: "website",

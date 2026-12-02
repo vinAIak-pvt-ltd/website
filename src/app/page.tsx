@@ -45,7 +45,7 @@ function Hero() {
   return (
     <Section className="grid items-center gap-16 pt-16 pb-16 sm:pt-24 lg:grid-cols-[1.1fr_1fr] lg:pt-28">
       <div className="text-center lg:text-left">
-        <Eyebrow className="animate-rise">Vinaiak AI · AI for education</Eyebrow>
+        <Eyebrow className="animate-rise">Vinaiak AI · Solutions for enterprises</Eyebrow>
         <h1 className="animate-rise mt-6 font-serif text-5xl leading-[1.05] text-white sm:text-7xl">
           An assistant that knows your institution <em className="text-violet-300">inside out</em>.
         </h1>
