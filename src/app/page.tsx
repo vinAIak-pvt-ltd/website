@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   ArrowUpRight,
+  BadgeCheck,
   Bot,
   Code2,
   FileSearch,
@@ -12,9 +13,11 @@ import {
   MessagesSquare,
   Quote,
   RefreshCw,
+  TextAlignStart,
+  Zap,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { ChatPreview } from "@/components/chat-preview";
+import { ChatPreview, FilePreview } from "@/components/chat-preview";
 import { ContactForm } from "@/components/contact-form";
 import { Badge, ButtonLink, Card, Eyebrow, IconTile, SectionHeading } from "@/components/ui";
 import { PARTNERS, PORTAL_URL, SALES_EMAIL } from "@/lib/config";
@@ -24,6 +27,7 @@ export default function Home() {
     <>
       <Hero />
       <Solutions />
+      <WhyVinaiak />
       <HowItWorks />
       <Customers />
       <GetStarted />
@@ -89,7 +93,7 @@ const SOLUTIONS = [
   {
     icon: MessagesSquare,
     title: "AI assistants for schools and institutions",
-    body: "A chatbot on your website that answers students, parents and staff around the clock, from your own pages and documents, and takes routine questions off your office's desk.",
+    body: "A chatbot on your website that answers students, parents and staff around the clock, from your own pages and documents, hands them the files they ask for, and takes routine questions off your office's desk.",
     cta: { href: PORTAL_URL, label: "Get started" },
   },
   {
@@ -136,6 +140,73 @@ function Solutions() {
             </a>
           </Card>
         ))}
+      </div>
+    </Section>
+  );
+}
+
+const STRENGTHS = [
+  {
+    icon: BadgeCheck,
+    title: "Accurate",
+    body: "Exact figures, dates and names from your own documents, for the program, session and campus asked about, with the source to check. It doesn't guess: what it can't find, it says so, and tells you what to add.",
+  },
+  {
+    icon: TextAlignStart,
+    title: "Concise",
+    body: "The answer comes first: the fee, the date, the step. Then only what's needed to act on it, in a few lines. When it depends on the program or the year, it asks which, with replies to tap.",
+  },
+  {
+    icon: Zap,
+    title: "Fast",
+    body: "The reply appears as it's written, so visitors start reading in moments, at any hour. While it works, it shows what it's reading.",
+  },
+];
+
+function WhyVinaiak() {
+  return (
+    <Section id="why-vinaiak" className="py-20">
+      <SectionHeading
+        eyebrow="Why Vinaiak"
+        title={
+          <>
+            Right, <em className="text-violet-300">to the point</em>, and fast
+          </>
+        }
+      >
+        Visitors want the fee, the date or the form, not an essay. Vinaiak gets it right, keeps it
+        short, and answers in moments, even when the answer is deep in a PDF.
+      </SectionHeading>
+      <div className="mt-14 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
+        <Card className="relative flex flex-col overflow-hidden p-6 sm:p-10">
+          <div aria-hidden className="section-glow absolute inset-0 -z-10" />
+          <div>
+            <Badge tone="violet">New</Badge>
+          </div>
+          <h3 className="mt-6 font-serif text-3xl text-white sm:text-4xl">Works with your files</h3>
+          <p className="mt-4 max-w-xl text-[15px] leading-7 text-zinc-400">
+            When the answer is on page 212 of a 300-page PDF, it finds that page and reads it as it
+            looks, tables and scans included. It adds up figures across a spreadsheet, reads the
+            photo a visitor sends, and makes the files they ask for: the fee structure as a
+            spreadsheet, a timetable as a PDF.
+          </p>
+          <div className="mt-8 flex flex-1 items-end">
+            <FilePreview />
+          </div>
+        </Card>
+        <div className="grid gap-4">
+          {STRENGTHS.map(({ icon: Icon, title, body }) => (
+            <Card key={title} className="flex gap-5 p-7">
+              <IconTile>
+                <Icon className="size-5" />
+              </IconTile>
+              <div>
+                <h3 className="text-lg font-medium text-zinc-100">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-zinc-400">{body}</p>
+              </div>
+            </Card>
+          ))}
+        </div>
       </div>
     </Section>
   );

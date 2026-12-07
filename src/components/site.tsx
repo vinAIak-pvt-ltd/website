@@ -33,6 +33,7 @@ const COLUMNS: { title: string; links: { href: string; label: string; external?:
     links: [
       { href: PORTAL_URL, label: "Training portal" },
       { href: "/pricing", label: "Pricing" },
+      { href: "/#why-vinaiak", label: "Why Vinaiak" },
       { href: "/#how-it-works", label: "How it works" },
     ],
   },

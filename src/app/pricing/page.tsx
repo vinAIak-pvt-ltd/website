@@ -111,7 +111,7 @@ const PAID = [
   {
     icon: MessageSquareText,
     title: "Answers",
-    body: "Each question a visitor asks your assistant, and each document it reads to answer.",
+    body: "Each question a visitor asks your assistant, and each document it reads or file it makes to answer.",
   },
   {
     icon: FileSearch,

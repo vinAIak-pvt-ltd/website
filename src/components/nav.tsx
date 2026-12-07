@@ -10,6 +10,7 @@ import { ButtonLink, Logo } from "./ui";
 
 const LINKS = [
   { href: "/#solutions", label: "Solutions" },
+  { href: "/#why-vinaiak", label: "Why Vinaiak" },
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#customers", label: "Customers" },
   { href: "/pricing", label: "Pricing" },
@@ -30,7 +31,7 @@ export function Nav() {
             Vinaiak <span className="font-normal text-zinc-500">AI</span>
           </span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {LINKS.map((link) => (
             <Link
               key={link.href}
@@ -61,7 +62,7 @@ export function Nav() {
             aria-label={open ? "Close the menu" : "Open the menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="rounded-full p-2 text-zinc-400 transition hover:bg-white/[0.06] hover:text-zinc-100 md:hidden"
+            className="rounded-full p-2 text-zinc-400 transition hover:bg-white/[0.06] hover:text-zinc-100 lg:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -71,7 +72,7 @@ export function Nav() {
         <nav
           id="mobile-menu"
           aria-label="Main"
-          className="animate-rise border-t border-white/[0.06] px-4 pt-2 pb-4 md:hidden"
+          className="animate-rise border-t border-white/[0.06] px-4 pt-2 pb-4 lg:hidden"
         >
           {LINKS.map((link) => (
             <Link

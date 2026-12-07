@@ -1,5 +1,45 @@
-import { ArrowUp, FileText } from "lucide-react";
+import { ArrowUp, Download, FileSearch, FileSpreadsheet, FileText } from "lucide-react";
 import { Logo } from "./ui";
+
+/**
+ * A visitor asking the assistant for a file and getting it, as the chat shows it: an
+ * illustration, not a live chat.
+ */
+export function FilePreview() {
+  return (
+    <div
+      role="img"
+      aria-label="An illustration of the Vinaiak assistant reading two pages of a fee structure PDF, then replying with the B.Tech fees as a spreadsheet to download."
+      className="w-full"
+    >
+      <div
+        aria-hidden
+        className="space-y-3 rounded-2xl border border-white/[0.06] bg-black/30 p-4 text-left text-[14px] leading-6 sm:p-5"
+      >
+        <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-md bg-violet-500/90 px-4 py-2.5 text-white">
+          Can I get the B.Tech fees as a spreadsheet?
+        </div>
+        <div className="flex items-center gap-2 px-1 text-[12px] text-zinc-500">
+          <FileSearch className="size-3.5 shrink-0" />
+          Read fee-structure.pdf, pages 4, 12
+        </div>
+        <div className="max-w-[90%] rounded-2xl rounded-tl-md bg-white/[0.05] px-4 py-3 text-zinc-300">
+          Here are the B.Tech fees for 2026–27, a row for each semester:
+          <div className="mt-3 flex items-center gap-3 rounded-xl bg-black/30 px-3 py-2.5 ring-1 ring-white/10">
+            <div className="grid size-9 shrink-0 place-items-center rounded-lg bg-emerald-500/10 text-emerald-300 ring-1 ring-emerald-400/20">
+              <FileSpreadsheet className="size-4" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-[13px] text-zinc-200">btech-fees.xlsx</div>
+              <div className="text-[11px] text-zinc-500">Spreadsheet</div>
+            </div>
+            <Download className="size-4 shrink-0 text-zinc-400" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /** How a visitor sees the assistant on a college's site: an illustration, not a live chat. */
 export function ChatPreview() {
