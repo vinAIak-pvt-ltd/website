@@ -4,15 +4,19 @@ import {
   BadgeCheck,
   Bot,
   Code2,
-  FileSearch,
   FolderTree,
   Globe,
   GraduationCap,
+  IndianRupee,
+  Landmark,
   Mail,
   MessageCircleQuestion,
   MessagesSquare,
   Quote,
   RefreshCw,
+  ScanText,
+  ScrollText,
+  ShieldCheck,
   TextAlignStart,
   Zap,
 } from "lucide-react";
@@ -54,8 +58,9 @@ function Hero() {
           An assistant that knows your institution <em className="text-violet-300">inside out</em>.
         </h1>
         <p className="animate-rise mx-auto mt-6 max-w-xl text-[17px] leading-8 text-zinc-400 lg:mx-0">
-          Vinaiak builds AI for schools, colleges and their students: assistants that answer from
-          your own pages, mentors that help students learn, and software made for what you need.
+          Big institutions have complicated processes. Vinaiak&apos;s assistant walks students and
+          parents through them, from your own documents, at any hour. We also build AI mentors for
+          students, and software made for what you need.
         </p>
         <div className="animate-rise mt-10 flex flex-wrap justify-center gap-3 lg:justify-start">
           <ButtonLink href={PORTAL_URL} variant="primary" size="lg">
@@ -163,6 +168,25 @@ const STRENGTHS = [
   },
 ];
 
+/** What institutions run into with other chatbots, and Vinaiak handles. */
+const EDGES = [
+  {
+    icon: ScanText,
+    title: "Scans and tables, read right",
+    body: "Notices are often scanned, and fees come in tables. Each PDF page is read as it looks, so a scanned circular or a fee table answers as well as a web page.",
+  },
+  {
+    icon: RefreshCw,
+    title: "Up to date, at no extra cost",
+    body: "Watch a page, or a whole list of notices, and it's checked in turn every half hour. Checking is free: you pay only to read what changed.",
+  },
+  {
+    icon: IndianRupee,
+    title: "Pay as you go, in rupees",
+    body: "No subscription and no sales call. Buy a pack, go live the moment you pay, and keep the credits you don't use.",
+  },
+];
+
 function WhyVinaiak() {
   return (
     <Section id="why-vinaiak" className="py-20">
@@ -175,9 +199,29 @@ function WhyVinaiak() {
         }
       >
         Visitors want the fee, the date or the form, not an essay. Vinaiak gets it right, keeps it
-        short, and answers in moments, even when the answer is deep in a PDF.
+        short, and answers in moments, even when the answer is in a scanned notice or deep in a
+        PDF.
       </SectionHeading>
-      <div className="mt-14 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
+      <Card className="relative mt-14 overflow-hidden p-6 sm:p-10">
+        <div aria-hidden className="section-glow absolute inset-0 -z-10" />
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:gap-8">
+          <IconTile size="size-12">
+            <Landmark className="size-5" />
+          </IconTile>
+          <div>
+            <h3 className="font-serif text-3xl text-white sm:text-4xl">
+              Knows every department, not just one
+            </h3>
+            <p className="mt-3 max-w-3xl text-[15px] leading-7 text-zinc-400">
+              Someone at a desk knows their own office&apos;s part of how things work. Vinaiak
+              answers from every notice, rule and fee table you give it, across all your
+              departments, and walks students through processes that span several. What it
+              can&apos;t answer yet comes back to you, so it knows more every week.
+            </p>
+          </div>
+        </div>
+      </Card>
+      <div className="mt-4 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
         <Card className="relative flex flex-col overflow-hidden p-6 sm:p-10">
           <div aria-hidden className="section-glow absolute inset-0 -z-10" />
           <div>
@@ -188,7 +232,7 @@ function WhyVinaiak() {
             When the answer is on page 212 of a 300-page PDF, it finds that page and reads it as it
             looks, tables and scans included. It adds up figures across a spreadsheet, reads the
             photo a visitor sends, and makes the files they ask for: the fee structure as a
-            spreadsheet, a timetable as a PDF.
+            spreadsheet, or a form filled in with their details, ready to sign.
           </p>
           <div className="mt-8 flex flex-1 items-end">
             <FilePreview />
@@ -207,6 +251,17 @@ function WhyVinaiak() {
             </Card>
           ))}
         </div>
+      </div>
+      <div className="mt-4 grid gap-4 md:grid-cols-3">
+        {EDGES.map(({ icon: Icon, title, body }) => (
+          <Card key={title} className="p-7">
+            <IconTile>
+              <Icon className="size-5" />
+            </IconTile>
+            <h3 className="mt-5 text-lg font-medium text-zinc-100">{title}</h3>
+            <p className="mt-2 text-sm leading-6 text-zinc-400">{body}</p>
+          </Card>
+        ))}
       </div>
     </Section>
   );
@@ -229,19 +284,9 @@ const STEPS = [
 
 const FEATURES = [
   {
-    icon: FileSearch,
-    title: "PDFs and images understood",
-    body: "Images and PDFs in your pages are read and described, so what's in them becomes answers too.",
-  },
-  {
     icon: Globe,
     title: "Import from the web",
-    body: "Bring in any public page as editable text, then file it under the right topic.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Kept up to date",
-    body: "Watch a page on the web and it's checked in turn, every half hour; when it changes, so does what your assistant knows.",
+    body: "Bring in any public page as editable text, with the images and PDFs in it read too, then file it under the right topic.",
   },
   {
     icon: Quote,
@@ -252,6 +297,16 @@ const FEATURES = [
     icon: MessageCircleQuestion,
     title: "Learns what's missing",
     body: "Questions it couldn't answer come back to you, so you know exactly what to add next.",
+  },
+  {
+    icon: ScrollText,
+    title: "Every conversation on record",
+    body: "Logs show each question and its answer, and Activity each change to your pages, all with what they cost.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Only on your sites",
+    body: "It answers only on the websites you allow, and checks that each visitor isn't a bot, so no one else spends your credits.",
   },
   {
     icon: Bot,
