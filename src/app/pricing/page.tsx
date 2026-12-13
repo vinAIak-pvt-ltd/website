@@ -16,7 +16,7 @@ import type { ReactNode } from "react";
 import { Plans } from "@/components/plans";
 import { ButtonLink, Card, Eyebrow, IconTile, SectionHeading } from "@/components/ui";
 import { PARTNERS, PORTAL_URL, SALES_EMAIL } from "@/lib/config";
-import { fetchPlans, type Plan } from "@/lib/pricing";
+import { CREDITS_PER_ANSWER, fetchPlans, type Plan } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -52,7 +52,8 @@ export default async function PricingPage() {
       <section className="mx-auto max-w-6xl px-4 sm:px-6">
         <Plans initial={initial} />
         <p className="mt-5 text-center text-[13px] text-zinc-500">
-          Prices in Indian rupees. Payments are handled by Razorpay.
+          An answer uses {CREDITS_PER_ANSWER} credits on average. Prices in Indian rupees.
+          Payments are handled by Razorpay.
         </p>
       </section>
 

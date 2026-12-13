@@ -4,7 +4,16 @@ import clsx from "clsx";
 import { ArrowRight, Check, CloudOff, Gift } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PORTAL_URL, SALES_EMAIL } from "@/lib/config";
-import { bestValue, count, fetchPlans, per100, rupees, type Plan } from "@/lib/pricing";
+import {
+  bestValue,
+  count,
+  fetchPlans,
+  per100,
+  questions,
+  rupees,
+  sharedBonus,
+  type Plan,
+} from "@/lib/pricing";
 import { Badge, ButtonLink, buttonClass, Card } from "./ui";
 
 /**
@@ -85,22 +94,49 @@ export function Plans({ initial }: { initial: Plan[] | null }) {
   }
 
   const best = bestValue(plans);
+  const shared = sharedBonus(plans);
   return (
-    <div
-      className={clsx(
-        "grid gap-4",
-        plans.length === 2 && "md:grid-cols-2",
-        plans.length >= 3 && "md:grid-cols-3",
-      )}
-    >
-      {plans.map((plan) => (
-        <PlanCard key={plan.plan_id} plan={plan} best={plan.plan_id === best} />
-      ))}
+    <>
+      {shared !== null && shared > 0 && <Bonus credits={shared} />}
+      <div
+        className={clsx(
+          "grid gap-4",
+          plans.length === 2 && "md:grid-cols-2",
+          plans.length >= 3 && "md:grid-cols-3",
+        )}
+      >
+        {plans.map((plan) => (
+          <PlanCard
+            key={plan.plan_id}
+            plan={plan}
+            best={plan.plan_id === best}
+            ownBonus={shared === null}
+          />
+        ))}
+      </div>
+    </>
+  );
+}
+
+/** The bonus every pack comes with, said once above them. */
+function Bonus({ credits }: { credits: number }) {
+  return (
+    <div className="mb-6 flex justify-center">
+      <p className="inline-flex items-start gap-2.5 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 px-4 py-2.5 text-sm leading-6 text-emerald-100/90">
+        <Gift className="mt-1 size-4 shrink-0 text-emerald-300" />
+        <span>
+          <strong className="font-medium text-emerald-200">
+            +{count(credits)} bonus credits
+          </strong>{" "}
+          on first purchase
+        </span>
+      </p>
     </div>
   );
 }
 
-function PlanCard({ plan, best }: { plan: Plan; best: boolean }) {
+/** `ownBonus`: whether the card says its bonus itself, as the packs' bonuses differ. */
+function PlanCard({ plan, best, ownBonus }: { plan: Plan; best: boolean; ownBonus: boolean }) {
   return (
     <Card
       className={clsx(
@@ -122,10 +158,13 @@ function PlanCard({ plan, best }: { plan: Plan; best: boolean }) {
       </div>
       <div className="mt-5 font-serif text-5xl text-white">{rupees(plan.price_paise)}</div>
       <div className="mt-2 text-sm text-zinc-300">{count(plan.credits)} credits</div>
+      <div className="mt-1 text-sm text-violet-200">
+        About {count(questions(plan.credits))} questions answered
+      </div>
       <div className="mt-1 text-[13px] text-zinc-500">{per100(plan)} per 100 credits</div>
 
       <ul className="mt-7 flex-1 space-y-3 border-t border-white/[0.06] pt-6 text-sm">
-        {plan.bonus > 0 && (
+        {ownBonus && plan.bonus > 0 && (
           <li className="flex gap-3 text-emerald-300">
             <Gift className="mt-0.5 size-4 shrink-0" />
             <span>

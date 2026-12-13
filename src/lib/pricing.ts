@@ -42,6 +42,20 @@ export function per100(plan: Plan): string {
   return rupees(Math.round(plan.price_paise / plan.credits) * 100);
 }
 
+/** What an answer costs on average, in credits. */
+export const CREDITS_PER_ANSWER = 0.15;
+
+/** About how many questions `credits` answer. */
+export function questions(credits: number): number {
+  return Math.round(credits / CREDITS_PER_ANSWER);
+}
+
+/** The bonus every plan comes with, when they all come with the same one; null when they differ. */
+export function sharedBonus(plans: Plan[]): number | null {
+  const [first, ...rest] = plans;
+  return first && rest.every((plan) => plan.bonus === first.bonus) ? first.bonus : null;
+}
+
 /** The plan whose credits cost least, when there's a choice to make. */
 export function bestValue(plans: Plan[]): string | null {
   if (plans.length < 2) return null;
