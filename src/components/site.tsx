@@ -42,6 +42,7 @@ const COLUMNS: { title: string; links: { href: string; label: string; external?:
     links: [
       { href: "/#solutions", label: "Solutions" },
       { href: "/#customers", label: "Customers" },
+      { href: "/#founders", label: "Founders" },
       { href: "/#contact", label: "Contact" },
     ],
   },

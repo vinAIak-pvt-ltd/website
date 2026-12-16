@@ -14,3 +14,17 @@ export const PRICING_API =
 
 /** Where Vinaiak answers visitors today, to see it at work. */
 export const PARTNERS = [{ name: "BIT Mesra", url: "https://bitmesra.ac.in/" }];
+
+/** The founders of Vinaiak AI. */
+export const FOUNDERS = [
+  {
+    name: "Suryansh Dey",
+    role: "Founder",
+    linkedin: "https://linkedin.com/in/suryansh-dey",
+  },
+  {
+    name: "Shreyas Kumar",
+    role: "Founder",
+    linkedin: "https://www.linkedin.com/in/shreyaskumar10/",
+  },
+];

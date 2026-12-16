@@ -24,7 +24,7 @@ import type { ReactNode } from "react";
 import { ChatPreview, FilePreview } from "@/components/chat-preview";
 import { ContactForm } from "@/components/contact-form";
 import { Badge, ButtonLink, Card, Eyebrow, IconTile, SectionHeading } from "@/components/ui";
-import { PARTNERS, PORTAL_URL, SALES_EMAIL } from "@/lib/config";
+import { FOUNDERS, PARTNERS, PORTAL_URL, SALES_EMAIL } from "@/lib/config";
 
 export default function Home() {
   return (
@@ -34,6 +34,7 @@ export default function Home() {
       <WhyVinaiak />
       <HowItWorks />
       <Customers />
+      <Founders />
       <GetStarted />
       <Contact />
     </>
@@ -416,6 +417,51 @@ function Customers() {
               making its administration more efficient.
             </p>
           </Card>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+function Founders() {
+  return (
+    <Section id="founders" className="py-20">
+      <SectionHeading
+        eyebrow="Founders"
+        title={
+          <>
+            The people behind <em className="text-violet-300">Vinaiak AI</em>
+          </>
+        }
+      />
+      <div className="mx-auto mt-12 max-w-3xl space-y-4">
+        <Card className="overflow-hidden p-2">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a static site */}
+          <img
+            src="/founders.jpg"
+            alt="Suryansh Dey and Shreyas Kumar, founders of Vinaiak AI"
+            className="h-auto w-full rounded-2xl"
+          />
+        </Card>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {FOUNDERS.map((founder) => (
+            <Card key={founder.name} className="flex flex-col justify-between p-7">
+              <div>
+                <Badge tone="violet">{founder.role}</Badge>
+                <h3 className="mt-4 font-serif text-2xl text-white">{founder.name}</h3>
+                <p className="mt-1 text-sm text-zinc-400">Founder of Vinaiak AI</p>
+              </div>
+              <a
+                href={founder.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex items-center gap-1 self-start text-sm font-medium text-violet-300 transition hover:text-violet-200"
+              >
+                LinkedIn
+                <ArrowUpRight className="size-4" />
+              </a>
+            </Card>
+          ))}
         </div>
       </div>
     </Section>
