@@ -111,26 +111,21 @@ function PremiumPartner() {
 const PAID = [
   {
     icon: MessageSquareText,
-    title: "Answers",
-    body: "Each question a visitor asks your assistant, and each document it reads or file it makes to answer.",
-  },
-  {
-    icon: FileSearch,
-    title: "Learning what you save",
-    body: "Reading the pages you save, with the images and PDFs in them.",
+    title: "LLM tokens",
+    body: "Each question a visitor asks your assistant, and each document it reads spends tokens.",
   },
   {
     icon: RefreshCw,
-    title: "Keeping up",
-    body: "Re-reading a watched page when it changes on the web.",
+    title: "Updating data",
+    body: "Re-reading a watched page when it changes on the web or adding a new file",
   },
 ];
 
 const INCLUDED = [
-  { icon: Server, title: "Hosting the portal and the chatbot" },
+  { icon: Server, title: "Compute to parse, search or create new files" },
   { icon: Globe, title: "Importing pages from the web" },
   { icon: Clock, title: "Watchers that check your pages every half hour" },
-  { icon: Ban, title: "No subscription, setup fee or contract" },
+  { icon: Ban, title: "Reading already read (at least once) files to answer" },
 ];
 
 function WhatCreditsPayFor() {
