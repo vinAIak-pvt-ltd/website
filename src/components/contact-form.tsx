@@ -6,7 +6,7 @@ import { SALES_EMAIL } from "@/lib/config";
 import { buttonClass } from "./ui";
 
 const TOPICS = [
-  "An AI assistant for our institution",
+  "An AI assistant for our organisation",
   "AI mentoring for students",
   "Custom AI software",
   "Becoming a premium partner",
@@ -19,16 +19,16 @@ const inputClass =
 /** Writes the message into the visitor's own email app, addressed to sales. */
 export function ContactForm() {
   const [name, setName] = useState("");
-  const [institution, setInstitution] = useState("");
+  const [organisation, setOrganisation] = useState("");
   const [topic, setTopic] = useState(TOPICS[0]);
   const [message, setMessage] = useState("");
   const [opened, setOpened] = useState(false);
 
   function send(event: FormEvent) {
     event.preventDefault();
-    const from = institution.trim() ? `${name.trim()}, ${institution.trim()}` : name.trim();
+    const from = organisation.trim() ? `${name.trim()}, ${organisation.trim()}` : name.trim();
     const subject = `${topic} · ${from}`;
-    const body = `${message.trim()}\n\n${name.trim()}${institution.trim() ? `\n${institution.trim()}` : ""}`;
+    const body = `${message.trim()}\n\n${name.trim()}${organisation.trim() ? `\n${organisation.trim()}` : ""}`;
     window.location.href = `mailto:${SALES_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setOpened(true);
   }
@@ -45,10 +45,10 @@ export function ContactForm() {
             className={`${inputClass} h-11`}
           />
         </Field>
-        <Field label="Institution" hint="Optional">
+        <Field label="Organisation" hint="Optional">
           <input
-            value={institution}
-            onChange={(e) => setInstitution(e.target.value)}
+            value={organisation}
+            onChange={(e) => setOrganisation(e.target.value)}
             autoComplete="organization"
             className={`${inputClass} h-11`}
           />
@@ -79,7 +79,7 @@ export function ContactForm() {
           rows={5}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Tell us about your institution and what you'd like the assistant to do."
+          placeholder="Tell us about your organisation and what you'd like the assistant to do."
           className={`${inputClass} resize-y py-3 leading-6`}
         />
       </Field>

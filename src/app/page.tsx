@@ -56,11 +56,11 @@ function Hero() {
       <div className="text-center lg:text-left">
         <Eyebrow className="animate-rise">Vinaiak AI · Solutions for enterprises</Eyebrow>
         <h1 className="animate-rise mt-6 font-serif text-5xl leading-[1.05] text-white sm:text-7xl">
-          An assistant that knows your institution <em className="text-violet-300">inside out</em>.
+          An assistant that knows your organisation <em className="text-violet-300">inside out</em>.
         </h1>
         <p className="animate-rise mx-auto mt-6 max-w-xl text-[17px] leading-8 text-zinc-400 lg:mx-0">
-          Big institutions have complicated processes. Vinaiak&apos;s assistant walks students and
-          parents through them, from your own documents, at any hour. We also build AI mentors for
+          Big organisations have complicated processes. Vinaiak&apos;s assistant walks the people you
+          serve through them, from your own documents, at any hour. We also build AI mentors for
           students, and software made for what you need.
         </p>
         <div className="animate-rise mt-10 flex flex-wrap justify-center gap-3 lg:justify-start">
@@ -98,8 +98,8 @@ function Hero() {
 const SOLUTIONS = [
   {
     icon: MessagesSquare,
-    title: "AI assistants for schools and institutions",
-    body: "A chatbot on your website that answers students, parents and staff around the clock, from your own pages and documents, hands them the files they ask for, and takes routine questions off your office's desk.",
+    title: "AI assistants for your website",
+    body: "A chatbot on your website that answers your visitors and staff around the clock, from your own pages and documents, hands them the files they ask for, and takes routine questions off your team's desk.",
     cta: { href: PORTAL_URL, label: "Get started" },
   },
   {
@@ -111,7 +111,7 @@ const SOLUTIONS = [
   {
     icon: Code2,
     title: "AI software, made for you",
-    body: "From custom chatbots to learning tools and automated admin work, we build AI around your institution's own needs.",
+    body: "From custom chatbots to learning tools and automated admin work, we build AI around your organisation's own needs.",
     cta: { href: "/#contact", label: "Get a quote" },
   },
 ];
@@ -123,11 +123,12 @@ function Solutions() {
         eyebrow="Solutions"
         title={
           <>
-            AI that works for your <em className="text-violet-300">whole</em> campus
+            AI that works for your <em className="text-violet-300">whole</em> organisation
           </>
         }
       >
-        Better answers for visitors, more time for staff, and a mentor for every student.
+        Better answers for visitors, more time for your team, and for schools, a mentor for every
+        student.
       </SectionHeading>
       <div className="mt-14 grid gap-4 md:grid-cols-3">
         {SOLUTIONS.map(({ icon: Icon, title, body, cta }) => (
@@ -155,12 +156,12 @@ const STRENGTHS = [
   {
     icon: BadgeCheck,
     title: "Accurate",
-    body: "Exact figures, dates and names from your own documents, for the program, session and campus asked about, with the source to check. It doesn't guess: what it can't find, it says so, and tells you what to add.",
+    body: "Exact figures, dates and names from your own documents, for the plan, place or year asked about, with the source to check. It doesn't guess: what it can't find, it says so, and tells you what to add.",
   },
   {
     icon: TextAlignStart,
     title: "Concise",
-    body: "The answer comes first: the fee, the date, the step. Then only what's needed to act on it, in a few lines. When it depends on the program or the year, it asks which, with replies to tap.",
+    body: "The answer comes first: the fee, the date, the step. Then only what's needed to act on it, in a few lines. When it depends on the plan or the year, it asks which, with replies to tap.",
   },
   {
     icon: Zap,
@@ -169,12 +170,12 @@ const STRENGTHS = [
   },
 ];
 
-/** What institutions run into with other chatbots, and Vinaiak handles. */
+/** What organisations run into with other chatbots, and Vinaiak handles. */
 const EDGES = [
   {
     icon: ScanText,
     title: "Scans and tables, read right",
-    body: "Notices are often scanned, and fees come in tables. Each PDF page is read as it looks, so a scanned circular or a fee table answers as well as a web page.",
+    body: "Notices and forms are often scanned, and prices come in tables. Each PDF page is read as it looks, so a scanned circular or a price table answers as well as a web page.",
   },
   {
     icon: RefreshCw,
@@ -199,7 +200,7 @@ function WhyVinaiak() {
           </>
         }
       >
-        Visitors want the fee, the date or the form, not an essay. Vinaiak gets it right, keeps it
+        Visitors want the price, the date or the form, not an essay. Vinaiak gets it right, keeps it
         short, and answers in moments, even when the answer is in a scanned notice or deep in a
         PDF.
       </SectionHeading>
@@ -216,7 +217,7 @@ function WhyVinaiak() {
             <p className="mt-3 max-w-3xl text-[15px] leading-7 text-zinc-400">
               Someone at a desk knows their own office&apos;s part of how things work. Vinaiak
               answers from every notice, rule and fee table you give it, across all your
-              departments, and walks students through processes that span several. What it
+              departments, and walks people through processes that span several. What it
               can&apos;t answer yet comes back to you, so it knows more every week.
             </p>
           </div>
@@ -232,7 +233,7 @@ function WhyVinaiak() {
           <p className="mt-4 max-w-xl text-[15px] leading-7 text-zinc-400">
             When the answer is on page 212 of a 300-page PDF, it finds that page and reads it as it
             looks, tables and scans included. It adds up figures across a spreadsheet, reads the
-            photo a visitor sends, and makes the files they ask for: the fee structure as a
+            photo a visitor sends, and makes the files they ask for: the price list as a
             spreadsheet, or a form filled in with their details, ready to sign.
           </p>
           <div className="mt-8 flex flex-1 items-end">
@@ -375,7 +376,7 @@ function Customers() {
         eyebrow="Customers"
         title={
           <>
-            Already at work in <em className="text-violet-300">classrooms</em> and campuses
+            Already at work, <em className="text-violet-300">in production</em>
           </>
         }
       />
@@ -499,7 +500,7 @@ function Contact() {
       <div>
         <Eyebrow>Contact</Eyebrow>
         <h2 className="mt-5 font-serif text-4xl leading-[1.1] text-white sm:text-5xl">
-          Let&apos;s talk about your <em className="text-violet-300">institution</em>
+          Let&apos;s talk about your <em className="text-violet-300">organisation</em>
         </h2>
         <p className="mt-4 max-w-md text-[16px] leading-7 text-zinc-400">
           Want a plan of your own as a premium partner, a mentor for your students, or software

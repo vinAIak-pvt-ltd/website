@@ -64,7 +64,7 @@ function Footer() {
             </span>
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-6 text-zinc-500">
-            AI assistants, mentors and tailored software for schools, colleges and their students.
+            AI assistants, mentors and tailored software for organisations and the people they serve.
           </p>
           <a
             href={`mailto:${SALES_EMAIL}`}

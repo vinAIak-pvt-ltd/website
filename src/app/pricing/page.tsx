@@ -78,7 +78,7 @@ function PremiumPartner() {
             <div>
               <h2 className="font-serif text-3xl text-white">Premium partner</h2>
               <p className="mt-2 max-w-xl text-[15px] leading-7 text-zinc-400">
-                A plan of your own, set up and managed by us, for institutions that want more than
+                A plan of your own, set up and managed by us, for organisations that want more than
                 a pack.
                 {partner && (
                   <>
