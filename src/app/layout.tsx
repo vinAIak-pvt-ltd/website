@@ -16,7 +16,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 const DESCRIPTION =
-  "AI assistants that know your organisation inside out, AI mentors for students, and AI software built around what you need.";
+  "AI assistants that keep up with your website as it changes, AI mentors for students, and AI software built around what you need.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vinaiak.com"),

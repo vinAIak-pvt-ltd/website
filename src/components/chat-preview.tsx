@@ -46,7 +46,7 @@ export function ChatPreview() {
   return (
     <div
       role="img"
-      aria-label="An illustration of the Vinaiak assistant answering a member's question about renewing a lapsed membership, with the pages its answer came from."
+      aria-label="An illustration of the Vinaiak assistant answering a member's question about the last date to renew from a revised notice, not the older one it replaced, with the pages its answer came from."
       className="relative mx-auto w-full max-w-md"
     >
       <div aria-hidden className="absolute -inset-8 -z-10 rounded-[3rem] bg-violet-600/20 blur-3xl" />
@@ -71,13 +71,13 @@ export function ChatPreview() {
             Hi! Ask me anything about our services, fees, forms or timings.
           </div>
           <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-md bg-violet-500/90 px-4 py-2.5 text-white">
-            How do I renew my membership after it lapses?
+            What&apos;s the last date to renew my membership?
           </div>
           <div className="max-w-[90%] rounded-2xl rounded-tl-md bg-white/[0.05] px-4 py-3 text-zinc-300">
-            Fill in the renewal form and pay the late fee within 30 days of expiry. After that,
-            you&apos;ll need to apply again as a new member.
+            It&apos;s 31 January. The first notice said 15 January, but the revised one extends
+            it. After that, there&apos;s a late fee.
             <div className="mt-3 flex flex-wrap gap-1.5">
-              {["Membership › Renewal", "Fees › Late fees"].map((source) => (
+              {["Notices › Renewal (revised)", "Fees › Late fees"].map((source) => (
                 <span
                   key={source}
                   className="inline-flex items-center gap-1 rounded-full bg-black/30 px-2.5 py-1 text-[11px] text-zinc-400 ring-1 ring-white/10"

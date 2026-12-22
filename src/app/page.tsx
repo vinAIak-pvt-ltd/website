@@ -4,9 +4,12 @@ import {
   BadgeCheck,
   Bot,
   Code2,
+  FilePlus2,
+  FileX2,
   FolderTree,
   Globe,
   GraduationCap,
+  History,
   IndianRupee,
   Landmark,
   Mail,
@@ -56,12 +59,13 @@ function Hero() {
       <div className="text-center lg:text-left">
         <Eyebrow className="animate-rise">Vinaiak AI · Solutions for enterprises</Eyebrow>
         <h1 className="animate-rise mt-6 font-serif text-5xl leading-[1.05] text-white sm:text-7xl">
-          An assistant that knows your organisation <em className="text-violet-300">inside out</em>.
+          An assistant that <em className="text-violet-300">keeps up</em> with your website.
         </h1>
         <p className="animate-rise mx-auto mt-6 max-w-xl text-[17px] leading-8 text-zinc-400 lg:mx-0">
-          Big organisations have complicated processes. Vinaiak&apos;s assistant walks the people you
-          serve through them, from your own documents, at any hour. We also build AI mentors for
-          students, and software made for what you need.
+          New notices, revised dates, old rules still online. Vinaiak&apos;s assistant follows your
+          website as it changes, tells what&apos;s current from what&apos;s stale, and answers the
+          people you serve from the latest version. We also build AI mentors for students, and
+          software made for what you need.
         </p>
         <div className="animate-rise mt-10 flex flex-wrap justify-center gap-3 lg:justify-start">
           <ButtonLink href={PORTAL_URL} variant="primary" size="lg">
@@ -99,7 +103,7 @@ const SOLUTIONS = [
   {
     icon: MessagesSquare,
     title: "AI assistants for your website",
-    body: "A chatbot on your website that answers your visitors and staff around the clock, from your own pages and documents, hands them the files they ask for, and takes routine questions off your team's desk.",
+    body: "A chatbot on your website that answers your visitors and staff around the clock, from your pages and documents as they are today, hands them the files they ask for, and takes routine questions off your team's desk.",
     cta: { href: PORTAL_URL, label: "Get started" },
   },
   {
@@ -170,17 +174,36 @@ const STRENGTHS = [
   },
 ];
 
+/** How it keeps up with a website, and what it does with what's out of date. */
+const CHANGES = [
+  {
+    icon: FilePlus2,
+    title: "What's new comes in",
+    body: "Point it at your notices page once. Each new notice is then read and filed on its own, scanned PDFs too.",
+  },
+  {
+    icon: FileX2,
+    title: "What's gone goes out",
+    body: "When a page you watch is edited, it's read again. When a notice is taken off the list, it's gone from the answers too.",
+  },
+  {
+    icon: History,
+    title: "What's stale gets caught",
+    body: "Old notices often stay online beside their revisions. It looks at when each was updated, answers from the latest, and says which one it used.",
+  },
+];
+
 /** What organisations run into with other chatbots, and Vinaiak handles. */
 const EDGES = [
+  {
+    icon: Landmark,
+    title: "Every department, not just one",
+    body: "Someone at a desk knows their own office's part. Vinaiak answers from the notices, rules and fee tables of them all, and walks people through processes that span several.",
+  },
   {
     icon: ScanText,
     title: "Scans and tables, read right",
     body: "Notices and forms are often scanned, and prices come in tables. Each PDF page is read as it looks, so a scanned circular or a price table answers as well as a web page.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Up to date, at no extra cost",
-    body: "Watch a page, or a whole list of notices, and it's checked in turn every half hour. Checking is free: you pay only to read what changed.",
   },
   {
     icon: IndianRupee,
@@ -196,32 +219,42 @@ function WhyVinaiak() {
         eyebrow="Why Vinaiak"
         title={
           <>
-            Right, <em className="text-violet-300">to the point</em>, and fast
+            Up to date, <em className="text-violet-300">to the point</em>, and fast
           </>
         }
       >
-        Visitors want the price, the date or the form, not an essay. Vinaiak gets it right, keeps it
-        short, and answers in moments, even when the answer is in a scanned notice or deep in a
-        PDF.
+        Visitors want today&apos;s price, the new date or the form, not an essay. Vinaiak gets it
+        right, keeps it short, and answers in moments, even when the answer is in a scanned notice
+        or deep in a PDF.
       </SectionHeading>
       <Card className="relative mt-14 overflow-hidden p-6 sm:p-10">
         <div aria-hidden className="section-glow absolute inset-0 -z-10" />
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:gap-8">
           <IconTile size="size-12">
-            <Landmark className="size-5" />
+            <RefreshCw className="size-5" />
           </IconTile>
           <div>
             <h3 className="font-serif text-3xl text-white sm:text-4xl">
-              Knows every department, not just one
+              When your website changes, the answers change too
             </h3>
             <p className="mt-3 max-w-3xl text-[15px] leading-7 text-zinc-400">
-              Someone at a desk knows their own office&apos;s part of how things work. Vinaiak
-              answers from every notice, rule and fee table you give it, across all your
-              departments, and walks people through processes that span several. What it
-              can&apos;t answer yet comes back to you, so it knows more every week.
+              A chatbot trained once is out of date by your next notice. Vinaiak watches the pages
+              you choose, checking them in turn every half hour, with nothing for your team to
+              upload again. Checking is free: you pay only to read what changed.
             </p>
           </div>
         </div>
+        <ul className="mt-8 grid gap-6 border-t border-white/[0.07] pt-8 md:grid-cols-3 md:gap-8">
+          {CHANGES.map(({ icon: Icon, title, body }) => (
+            <li key={title}>
+              <div className="flex items-center gap-2.5 font-medium text-zinc-100">
+                <Icon className="size-[18px] shrink-0 text-violet-300" />
+                {title}
+              </div>
+              <p className="mt-2 text-sm leading-6 text-zinc-400">{body}</p>
+            </li>
+          ))}
+        </ul>
       </Card>
       <div className="mt-4 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
         <Card className="relative flex flex-col overflow-hidden p-6 sm:p-10">
@@ -276,7 +309,7 @@ const STEPS = [
   },
   {
     title: "Teach it what you know",
-    body: "Write pages, or import them from your website. PDFs and images in them are read too. File them under topics, the way your people look for them.",
+    body: "Write pages, or import them from your website and have them watched for changes. PDFs and images in them are read too. File them under topics, the way your people look for them.",
   },
   {
     title: "Put it on your site",

@@ -6,7 +6,7 @@ export with no server functions.
 
 | Page | What it shows |
 | --- | --- |
-| `/` | Solutions, why the assistant stands out (files, accuracy, concision, speed, scans, staying up to date, paying as you go), how it works, customers, and a contact form that writes an email to sales. |
+| `/` | Solutions, why the assistant stands out (keeping up with a website that changes, and what it does with stale data, first; then files, accuracy, concision, speed, every department, scans, paying as you go), how it works, customers, and a contact form that writes an email to sales. |
 | `/pricing` | The credit packs on sale, what credits pay for, and common questions. |
 
 ## Prices
