@@ -11,15 +11,15 @@ export with no server functions.
 
 ## Prices
 
-`/pricing` reads the packs from the portal backend's `GET /pricing`, which reads the DynamoDB table
-`pricing`. It reads them twice:
+`/pricing` reads the packs from the portal's API, `https://train.vinaiak.com/api/pricing`, which
+reads the DynamoDB table `pricing`. It reads them twice:
 
 - **At build time**, so the page's HTML already has the prices.
 - **In the browser**, so a price changed since the last build shows. The backend lets only
   `https://vinaiak.com` and `https://www.vinaiak.com` read it from a browser. Elsewhere, such as
   `next dev` or a preview URL, that read fails quietly and the build's prices stay.
 
-`NEXT_PUBLIC_PRICING_API` points both reads at another backend's `/pricing`.
+`NEXT_PUBLIC_PRICING_API` points both reads at another backend's `/api/pricing`.
 
 ## Develop
 
