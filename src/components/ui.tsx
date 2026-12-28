@@ -6,10 +6,10 @@ type Variant = "primary" | "secondary" | "ghost";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-linear-to-b from-violet-500 to-violet-600 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_10px_30px_-10px_rgb(139_92_246/0.7)] hover:from-violet-400 hover:to-violet-500",
+    "bg-ctp-mauve text-ctp-crust shadow-[0_10px_30px_-10px] shadow-ctp-mauve/50 hover:bg-ctp-pink hover:shadow-ctp-pink/50",
   secondary:
-    "bg-white/[0.06] text-zinc-100 ring-1 ring-inset ring-white/10 hover:bg-white/[0.1] hover:ring-white/20",
-  ghost: "text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-100",
+    "bg-ctp-surface0 text-ctp-text ring-1 ring-inset ring-ctp-surface1 hover:bg-ctp-surface1 hover:ring-ctp-surface2",
+  ghost: "text-ctp-subtext1 hover:bg-ctp-surface0 hover:text-ctp-text",
 };
 
 export function buttonClass({
@@ -23,7 +23,7 @@ export function buttonClass({
 }) {
   return clsx(
     "inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium transition outline-none select-none",
-    "focus-visible:ring-2 focus-visible:ring-violet-400/70 disabled:cursor-not-allowed disabled:opacity-50",
+    "focus-visible:ring-2 focus-visible:ring-ctp-mauve/70 disabled:cursor-not-allowed disabled:opacity-50",
     size === "sm" && "h-8 px-3 text-[13px]",
     size === "md" && "h-10 px-4 text-sm",
     size === "lg" && "h-12 px-6 text-[15px]",
@@ -74,7 +74,7 @@ export function Card({ className, children }: { className?: string; children: Re
   return (
     <div
       className={clsx(
-        "rounded-3xl border border-white/[0.08] bg-zinc-900/60 shadow-[0_30px_80px_-40px_rgb(0_0_0/0.8)] backdrop-blur-xl",
+        "isolate rounded-3xl border border-ctp-surface1/70 bg-ctp-base shadow-[0_30px_80px_-40px] shadow-black",
         className,
       )}
     >
@@ -84,20 +84,20 @@ export function Card({ className, children }: { className?: string; children: Re
 }
 
 export function Badge({
-  tone = "zinc",
+  tone = "surface",
   children,
 }: {
-  tone?: "zinc" | "violet" | "emerald" | "sky";
+  tone?: "surface" | "mauve" | "green" | "sky";
   children: ReactNode;
 }) {
   return (
     <span
       className={clsx(
         "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium ring-1 ring-inset",
-        tone === "zinc" && "bg-white/5 text-zinc-300 ring-white/10",
-        tone === "violet" && "bg-violet-500/10 text-violet-300 ring-violet-400/25",
-        tone === "emerald" && "bg-emerald-500/10 text-emerald-300 ring-emerald-400/25",
-        tone === "sky" && "bg-sky-500/10 text-sky-300 ring-sky-400/25",
+        tone === "surface" && "bg-ctp-surface0 text-ctp-subtext1 ring-ctp-surface1",
+        tone === "mauve" && "bg-ctp-mauve/10 text-ctp-mauve ring-ctp-mauve/25",
+        tone === "green" && "bg-ctp-green/10 text-ctp-green ring-ctp-green/25",
+        tone === "sky" && "bg-ctp-sky/10 text-ctp-sky ring-ctp-sky/25",
       )}
     >
       {children}
@@ -110,7 +110,7 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
   return (
     <span
       className={clsx(
-        "inline-flex rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[12px] font-medium tracking-wide text-zinc-400 uppercase",
+        "inline-flex rounded-full border border-ctp-mauve/30 bg-ctp-mauve/10 px-3 py-1 text-[12px] font-medium tracking-wide text-ctp-mauve uppercase",
         className,
       )}
     >
@@ -132,18 +132,40 @@ export function SectionHeading({
   return (
     <div className="mx-auto max-w-2xl text-center">
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="mt-5 font-serif text-4xl leading-[1.1] text-white sm:text-5xl">{title}</h2>
-      {children && <p className="mt-4 text-[16px] leading-7 text-zinc-400">{children}</p>}
+      <h2 className="mt-5 font-serif text-4xl leading-[1.1] text-ctp-bright sm:text-5xl">{title}</h2>
+      {children && <p className="mt-4 text-[16px] leading-7 text-ctp-subtext1">{children}</p>}
     </div>
   );
 }
 
-/** An icon in its violet tile, `size` across. */
-export function IconTile({ children, size = "size-10" }: { children: ReactNode; size?: string }) {
+export type Accent = "mauve" | "pink" | "red" | "peach" | "yellow" | "green" | "teal" | "blue";
+
+const accents: Record<Accent, string> = {
+  mauve: "text-ctp-mauve",
+  pink: "text-ctp-pink",
+  red: "text-ctp-red",
+  peach: "text-ctp-peach",
+  yellow: "text-ctp-yellow",
+  green: "text-ctp-green",
+  teal: "text-ctp-teal",
+  blue: "text-ctp-blue",
+};
+
+/** An icon in a tile tinted with its `accent`, `size` across. */
+export function IconTile({
+  children,
+  accent = "mauve",
+  size = "size-10",
+}: {
+  children: ReactNode;
+  accent?: Accent;
+  size?: string;
+}) {
   return (
     <div
       className={clsx(
-        "grid shrink-0 place-items-center rounded-xl bg-violet-500/10 text-violet-300 ring-1 ring-violet-400/20",
+        "grid shrink-0 place-items-center rounded-xl bg-current/15 ring-1 ring-current/30",
+        accents[accent],
         size,
       )}
     >

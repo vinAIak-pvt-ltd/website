@@ -40,10 +40,10 @@ export default async function PricingPage() {
     <>
       <section className="mx-auto max-w-6xl px-4 pt-16 pb-14 text-center sm:px-6 sm:pt-24">
         <Eyebrow className="animate-rise">Pricing</Eyebrow>
-        <h1 className="animate-rise mx-auto mt-6 max-w-3xl font-serif text-5xl leading-[1.05] text-white sm:text-7xl">
-          Pay only for what your assistant <em className="text-violet-300">uses</em>.
+        <h1 className="animate-rise mx-auto mt-6 max-w-3xl font-serif text-5xl leading-[1.05] text-ctp-bright sm:text-7xl">
+          Pay only for what your assistant <em className="text-ctp-mauve">uses</em>.
         </h1>
-        <p className="animate-rise mx-auto mt-6 max-w-xl text-[17px] leading-8 text-zinc-400">
+        <p className="animate-rise mx-auto mt-6 max-w-xl text-[17px] leading-8 text-ctp-subtext1">
           Buy a pack of credits once, and spend them as your assistant works. No subscription,
           nothing to cancel, and what you don&apos;t use carries over.
         </p>
@@ -51,7 +51,7 @@ export default async function PricingPage() {
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6">
         <Plans initial={initial} />
-        <p className="mt-5 text-center text-[13px] text-zinc-500">
+        <p className="mt-5 text-center text-[13px] text-ctp-overlay2">
           An answer uses {CREDITS_PER_ANSWER} credits on average. Prices in Indian rupees.
           Payments are handled by Razorpay.
         </p>
@@ -72,12 +72,12 @@ function PremiumPartner() {
         <div aria-hidden className="section-glow absolute inset-0 -z-10" />
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex gap-5">
-            <IconTile size="size-12">
+            <IconTile accent="yellow" size="size-12">
               <Crown className="size-5" />
             </IconTile>
             <div>
-              <h2 className="font-serif text-3xl text-white">Premium partner</h2>
-              <p className="mt-2 max-w-xl text-[15px] leading-7 text-zinc-400">
+              <h2 className="font-serif text-3xl text-ctp-bright">Premium partner</h2>
+              <p className="mt-2 max-w-xl text-[15px] leading-7 text-ctp-subtext1">
                 A plan of your own, set up and managed by us, for organisations that want more than
                 a pack.
                 {partner && (
@@ -88,7 +88,7 @@ function PremiumPartner() {
                       href={partner.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-0.5 text-zinc-200 underline decoration-white/20 underline-offset-4 transition hover:text-white"
+                      className="inline-flex items-center gap-0.5 text-ctp-text underline decoration-ctp-surface2 underline-offset-4 transition hover:text-ctp-text"
                     >
                       {partner.name}
                       <ArrowUpRight className="size-3.5" />
@@ -135,7 +135,7 @@ function WhatCreditsPayFor() {
         eyebrow="Credits"
         title={
           <>
-            What your credits <em className="text-violet-300">pay for</em>
+            What your credits <em className="text-ctp-mauve">pay for</em>
           </>
         }
       >
@@ -144,7 +144,7 @@ function WhatCreditsPayFor() {
       </SectionHeading>
       <div className="mt-14 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
         <Card className="p-7">
-          <h3 className="text-[13px] font-medium tracking-wide text-violet-300 uppercase">
+          <h3 className="text-[13px] font-medium tracking-wide text-ctp-mauve uppercase">
             Spends credits
           </h3>
           <ul className="mt-6 space-y-6">
@@ -154,23 +154,23 @@ function WhatCreditsPayFor() {
                   <Icon className="size-5" />
                 </IconTile>
                 <div>
-                  <div className="font-medium text-zinc-100">{title}</div>
-                  <p className="mt-1 text-sm leading-6 text-zinc-400">{body}</p>
+                  <div className="font-medium text-ctp-bright">{title}</div>
+                  <p className="mt-1 text-sm leading-6 text-ctp-subtext1">{body}</p>
                 </div>
               </li>
             ))}
           </ul>
         </Card>
         <Card className="p-7">
-          <h3 className="text-[13px] font-medium tracking-wide text-emerald-300 uppercase">
+          <h3 className="text-[13px] font-medium tracking-wide text-ctp-green uppercase">
             Included, at no cost
           </h3>
           <ul className="mt-6 space-y-4">
             {INCLUDED.map(({ icon: Icon, title }) => (
-              <li key={title} className="flex items-center gap-4 text-sm text-zinc-300">
-                <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-300 ring-1 ring-emerald-400/20">
+              <li key={title} className="flex items-center gap-4 text-sm text-ctp-subtext1">
+                <IconTile accent="green">
                   <Icon className="size-5" />
-                </div>
+                </IconTile>
                 {title}
               </li>
             ))}
@@ -187,7 +187,7 @@ const FAQ: { q: string; a: ReactNode }[] = [
     a: (
       <>
         Sign in to the{" "}
-        <a href={PORTAL_URL} className="text-violet-300 hover:text-violet-200">
+        <a href={PORTAL_URL} className="text-ctp-mauve hover:text-ctp-pink">
           training portal
         </a>{" "}
         with Google and create your organisation. Its packs are right there, and your assistant is
@@ -216,7 +216,7 @@ const FAQ: { q: string; a: ReactNode }[] = [
     a: (
       <>
         Yes: premium partners get a plan of their own, set up and managed by us.{" "}
-        <a href={`mailto:${SALES_EMAIL}`} className="text-violet-300 hover:text-violet-200">
+        <a href={`mailto:${SALES_EMAIL}`} className="text-ctp-mauve hover:text-ctp-pink">
           Write to sales
         </a>{" "}
         and tell us what you need.
@@ -232,18 +232,18 @@ function Questions() {
         eyebrow="Questions"
         title={
           <>
-            Good to <em className="text-violet-300">know</em>
+            Good to <em className="text-ctp-mauve">know</em>
           </>
         }
       />
-      <div className="mt-12 divide-y divide-white/[0.06] rounded-3xl border border-white/[0.08] bg-zinc-900/60 backdrop-blur-xl">
+      <div className="mt-12 divide-y divide-ctp-surface1/70 rounded-3xl border border-ctp-surface1/70 bg-ctp-base">
         {FAQ.map(({ q, a }) => (
           <details key={q} className="group px-6 py-5 [&_summary::-webkit-details-marker]:hidden">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium text-zinc-100">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium text-ctp-bright">
               {q}
-              <ChevronDown className="size-4 shrink-0 text-zinc-500 transition group-open:rotate-180" />
+              <ChevronDown className="size-4 shrink-0 text-ctp-overlay2 transition group-open:rotate-180" />
             </summary>
-            <p className="mt-3 text-sm leading-6 text-zinc-400">{a}</p>
+            <p className="mt-3 text-sm leading-6 text-ctp-subtext1">{a}</p>
           </details>
         ))}
       </div>

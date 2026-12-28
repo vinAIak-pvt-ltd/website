@@ -1,8 +1,8 @@
 # vinaiak.com
 
 The company's site: what Vinaiak AI does, who uses it, and a pricing page for the training portal's
-credit packs. Next.js 16, React 19 and Tailwind 4, in the training portal's look, built as a static
-export with no server functions.
+credit packs. Next.js 16, React 19 and Tailwind 4, in Catppuccin Mocha (the `ctp-*` colours in
+`src/app/globals.css`), built as a static export with no server functions.
 
 | Page | What it shows |
 | --- | --- |

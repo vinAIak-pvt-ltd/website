@@ -14,7 +14,7 @@ const TOPICS = [
 ];
 
 const inputClass =
-  "w-full rounded-xl bg-black/30 px-3.5 text-sm text-zinc-100 ring-1 ring-inset ring-white/10 transition placeholder:text-zinc-500 outline-none focus:bg-black/40 focus:ring-2 focus:ring-violet-400/60";
+  "w-full rounded-xl bg-ctp-crust px-3.5 text-sm text-ctp-text ring-1 ring-inset ring-ctp-surface1 transition placeholder:text-ctp-overlay2 outline-none focus:bg-ctp-crust focus:ring-2 focus:ring-ctp-mauve/60";
 
 /** Writes the message into the visitor's own email app, addressed to sales. */
 export function ContactForm() {
@@ -62,14 +62,14 @@ export function ContactForm() {
             className={`${inputClass} h-11 appearance-none pr-10`}
           >
             {TOPICS.map((t) => (
-              <option key={t} value={t} className="bg-zinc-900">
+              <option key={t} value={t} className="bg-ctp-base">
                 {t}
               </option>
             ))}
           </select>
           <ChevronDown
             aria-hidden
-            className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-zinc-500"
+            className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-ctp-overlay2"
           />
         </div>
       </Field>
@@ -88,11 +88,11 @@ export function ContactForm() {
           <Send className="size-4" />
           Write the email
         </button>
-        <p className="text-[13px] text-zinc-500">
+        <p className="text-[13px] text-ctp-overlay2">
           {opened ? (
             <>
               Your email app should have opened with it. If not, write to{" "}
-              <a href={`mailto:${SALES_EMAIL}`} className="text-violet-300 hover:text-violet-200">
+              <a href={`mailto:${SALES_EMAIL}`} className="text-ctp-mauve hover:text-ctp-pink">
                 {SALES_EMAIL}
               </a>
               .
@@ -109,9 +109,9 @@ export function ContactForm() {
 function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <label className="block space-y-2">
-      <span className="flex items-baseline justify-between text-[13px] font-medium text-zinc-300">
+      <span className="flex items-baseline justify-between text-[13px] font-medium text-ctp-subtext1">
         {label}
-        {hint && <span className="font-normal text-zinc-600">{hint}</span>}
+        {hint && <span className="font-normal text-ctp-overlay2">{hint}</span>}
       </span>
       {children}
     </label>

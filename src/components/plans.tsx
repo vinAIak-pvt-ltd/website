@@ -46,11 +46,11 @@ export function Plans({ initial }: { initial: Plan[] | null }) {
     if (error) {
       return (
         <Card className="flex flex-col items-center px-6 py-14 text-center">
-          <CloudOff className="size-6 text-zinc-500" />
-          <h3 className="mt-4 text-lg font-medium text-white">Couldn&apos;t load the prices</h3>
-          <p className="mt-2 max-w-md text-sm leading-6 text-zinc-400">
+          <CloudOff className="size-6 text-ctp-overlay2" />
+          <h3 className="mt-4 text-lg font-medium text-ctp-bright">Couldn&apos;t load the prices</h3>
+          <p className="mt-2 max-w-md text-sm leading-6 text-ctp-subtext1">
             {error} Try again, or write to{" "}
-            <a href={`mailto:${SALES_EMAIL}`} className="text-violet-300 hover:text-violet-200">
+            <a href={`mailto:${SALES_EMAIL}`} className="text-ctp-mauve hover:text-ctp-pink">
               {SALES_EMAIL}
             </a>
             .
@@ -72,9 +72,9 @@ export function Plans({ initial }: { initial: Plan[] | null }) {
       <div className="grid gap-4 md:grid-cols-3" aria-busy="true" aria-label="Loading the prices">
         {[0, 1, 2].map((i) => (
           <Card key={i} className="h-[26rem] animate-pulse p-7">
-            <div className="h-3 w-20 rounded-full bg-white/10" />
-            <div className="mt-6 h-10 w-32 rounded-xl bg-white/10" />
-            <div className="mt-3 h-3 w-24 rounded-full bg-white/[0.06]" />
+            <div className="h-3 w-20 rounded-full bg-ctp-surface0" />
+            <div className="mt-6 h-10 w-32 rounded-xl bg-ctp-surface0" />
+            <div className="mt-3 h-3 w-24 rounded-full bg-ctp-surface0" />
           </Card>
         ))}
       </div>
@@ -83,9 +83,9 @@ export function Plans({ initial }: { initial: Plan[] | null }) {
 
   if (plans.length === 0) {
     return (
-      <Card className="px-6 py-14 text-center text-sm text-zinc-400">
+      <Card className="px-6 py-14 text-center text-sm text-ctp-subtext1">
         No packs are on sale right now.{" "}
-        <a href={`mailto:${SALES_EMAIL}`} className="text-violet-300 hover:text-violet-200">
+        <a href={`mailto:${SALES_EMAIL}`} className="text-ctp-mauve hover:text-ctp-pink">
           Write to us
         </a>{" "}
         for a plan.
@@ -122,10 +122,10 @@ export function Plans({ initial }: { initial: Plan[] | null }) {
 function Bonus({ credits }: { credits: number }) {
   return (
     <div className="mb-6 flex justify-center">
-      <p className="inline-flex items-start gap-2.5 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 px-4 py-2.5 text-sm leading-6 text-emerald-100/90">
-        <Gift className="mt-1 size-4 shrink-0 text-emerald-300" />
+      <p className="inline-flex items-start gap-2.5 rounded-2xl border border-ctp-green/25 bg-ctp-green/10 px-4 py-2.5 text-sm leading-6 text-ctp-text">
+        <Gift className="mt-1 size-4 shrink-0 text-ctp-green" />
         <span>
-          <strong className="font-medium text-emerald-200">
+          <strong className="font-medium text-ctp-green">
             +{count(credits)} bonus credits
           </strong>{" "}
           on first purchase
@@ -141,31 +141,31 @@ function PlanCard({ plan, best, ownBonus }: { plan: Plan; best: boolean; ownBonu
     <Card
       className={clsx(
         "relative flex flex-col p-7",
-        best && "border-violet-400/40 shadow-[0_30px_90px_-30px_rgb(124_58_237/0.6)]",
+        best && "border-ctp-mauve/50! shadow-[0_30px_90px_-30px]! shadow-ctp-mauve/40!",
       )}
     >
       {best && (
         <div
           aria-hidden
-          className="absolute inset-x-8 -top-px h-px bg-linear-to-r from-transparent via-violet-400 to-transparent"
+          className="absolute inset-x-8 -top-px h-px bg-linear-to-r from-transparent via-ctp-mauve to-transparent"
         />
       )}
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-[13px] font-medium tracking-wide text-violet-300 uppercase">
+        <h3 className="text-[13px] font-medium tracking-wide text-ctp-mauve uppercase">
           {plan.name}
         </h3>
-        {best && <Badge tone="violet">Best value</Badge>}
+        {best && <Badge tone="mauve">Best value</Badge>}
       </div>
-      <div className="mt-5 font-serif text-5xl text-white">{rupees(plan.price_paise)}</div>
-      <div className="mt-2 text-sm text-zinc-300">{count(plan.credits)} credits</div>
-      <div className="mt-1 text-sm text-violet-200">
+      <div className="mt-5 font-serif text-5xl text-ctp-bright">{rupees(plan.price_paise)}</div>
+      <div className="mt-2 text-sm text-ctp-subtext1">{count(plan.credits)} credits</div>
+      <div className="mt-1 text-sm text-ctp-pink">
         About {count(questions(plan.credits))} questions answered
       </div>
-      <div className="mt-1 text-[13px] text-zinc-500">{per100(plan)} per 100 credits</div>
+      <div className="mt-1 text-[13px] text-ctp-overlay2">{per100(plan)} per 100 credits</div>
 
-      <ul className="mt-7 flex-1 space-y-3 border-t border-white/[0.06] pt-6 text-sm">
+      <ul className="mt-7 flex-1 space-y-3 border-t border-ctp-surface1/70 pt-6 text-sm">
         {ownBonus && plan.bonus > 0 && (
-          <li className="flex gap-3 text-emerald-300">
+          <li className="flex gap-3 text-ctp-green">
             <Gift className="mt-0.5 size-4 shrink-0" />
             <span>
               + {count(plan.bonus)} bonus credits when you create a new organisation with it
@@ -173,13 +173,13 @@ function PlanCard({ plan, best, ownBonus }: { plan: Plan; best: boolean; ownBonu
           </li>
         )}
         {plan.details.map((line) => (
-          <li key={line} className="flex gap-3 text-zinc-300">
-            <Check className="mt-0.5 size-4 shrink-0 text-violet-300" />
+          <li key={line} className="flex gap-3 text-ctp-subtext1">
+            <Check className="mt-0.5 size-4 shrink-0 text-ctp-mauve" />
             <span>{line}</span>
           </li>
         ))}
-        <li className="flex gap-3 text-zinc-300">
-          <Check className="mt-0.5 size-4 shrink-0 text-violet-300" />
+        <li className="flex gap-3 text-ctp-subtext1">
+          <Check className="mt-0.5 size-4 shrink-0 text-ctp-mauve" />
           <span>Credits carry over, and add to what you have left</span>
         </li>
       </ul>

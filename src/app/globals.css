@@ -5,6 +5,38 @@
   --font-serif: var(--font-instrument-serif);
 }
 
+/* Catppuccin Mocha: https://catppuccin.com/palette */
+@theme {
+  --color-ctp-rosewater: #f5e0dc;
+  --color-ctp-flamingo: #f2cdcd;
+  --color-ctp-pink: #f5c2e7;
+  --color-ctp-mauve: #cba6f7;
+  --color-ctp-red: #f38ba8;
+  --color-ctp-maroon: #eba0ac;
+  --color-ctp-peach: #fab387;
+  --color-ctp-yellow: #f9e2af;
+  --color-ctp-green: #a6e3a1;
+  --color-ctp-teal: #94e2d5;
+  --color-ctp-sky: #89dceb;
+  --color-ctp-sapphire: #74c7ec;
+  --color-ctp-blue: #89b4fa;
+  --color-ctp-lavender: #b4befe;
+  --color-ctp-text: #cdd6f4;
+  --color-ctp-subtext1: #bac2de;
+  --color-ctp-subtext0: #a6adc8;
+  --color-ctp-overlay2: #9399b2;
+  --color-ctp-overlay1: #7f849c;
+  --color-ctp-overlay0: #6c7086;
+  --color-ctp-surface2: #585b70;
+  --color-ctp-surface1: #45475a;
+  --color-ctp-surface0: #313244;
+  --color-ctp-base: #1e1e2e;
+  --color-ctp-mantle: #181825;
+  --color-ctp-crust: #11111b;
+  /* Latte's base: titles, brighter than Mocha's own text. */
+  --color-ctp-bright: #eff1f5;
+}
+
 :root {
   color-scheme: dark;
 }
@@ -14,33 +46,26 @@ html {
 }
 
 body {
-  background: #09090b;
-  color: #e4e4e7;
+  /* Darker than Mocha goes, so the cards stand out. */
+  background: color-mix(in srgb, var(--color-ctp-crust) 60%, black);
+  color: var(--color-ctp-text);
 }
 
 ::selection {
-  background: rgb(139 92 246 / 0.4);
+  background: --alpha(var(--color-ctp-mauve) / 35%);
 }
 
 /* The glow behind every page. */
 .backdrop-glow {
   background:
-    radial-gradient(60rem 30rem at 15% -10%, rgb(124 58 237 / 0.18), transparent 60%),
-    radial-gradient(50rem 26rem at 95% 0%, rgb(14 165 233 / 0.12), transparent 60%),
-    radial-gradient(40rem 30rem at 50% 110%, rgb(244 114 182 / 0.06), transparent 60%);
-}
-
-.grid-lines {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+    radial-gradient(60rem 30rem at 15% -10%, --alpha(var(--color-ctp-mauve) / 20%), transparent 60%),
+    radial-gradient(50rem 26rem at 95% 0%, --alpha(var(--color-ctp-blue) / 16%), transparent 60%),
+    radial-gradient(40rem 30rem at 50% 110%, --alpha(var(--color-ctp-pink) / 8%), transparent 60%);
 }
 
 /* A section's own glow, behind its middle. */
 .section-glow {
-  background: radial-gradient(40rem 20rem at 50% 50%, rgb(124 58 237 / 0.14), transparent 70%);
+  background: radial-gradient(40rem 20rem at 50% 50%, --alpha(var(--color-ctp-mauve) / 14%), transparent 70%);
 }
 
 @keyframes rise {

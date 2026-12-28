@@ -23,12 +23,12 @@ export function Nav() {
   const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-zinc-950/60 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-ctp-surface0 bg-ctp-crust/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
         <Link href="/" onClick={close} className="flex items-center gap-2.5">
           <Logo className="size-7" />
-          <span className="text-[15px] font-semibold tracking-tight text-white">
-            Vinaiak <span className="font-normal text-zinc-500">AI</span>
+          <span className="text-[15px] font-semibold tracking-tight text-ctp-bright">
+            Vinaiak <span className="font-normal text-ctp-overlay2">AI</span>
           </span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -39,8 +39,8 @@ export function Nav() {
               className={clsx(
                 "rounded-full px-3 py-1.5 text-sm transition",
                 pathname === link.href
-                  ? "bg-white/[0.08] text-white"
-                  : "text-zinc-400 hover:text-zinc-100",
+                  ? "bg-ctp-surface0 text-ctp-text"
+                  : "text-ctp-subtext1 hover:text-ctp-text",
               )}
             >
               {link.label}
@@ -62,7 +62,7 @@ export function Nav() {
             aria-label={open ? "Close the menu" : "Open the menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="rounded-full p-2 text-zinc-400 transition hover:bg-white/[0.06] hover:text-zinc-100 lg:hidden"
+            className="rounded-full p-2 text-ctp-subtext1 transition hover:bg-ctp-surface0 hover:text-ctp-text lg:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -72,7 +72,7 @@ export function Nav() {
         <nav
           id="mobile-menu"
           aria-label="Main"
-          className="animate-rise border-t border-white/[0.06] px-4 pt-2 pb-4 lg:hidden"
+          className="animate-rise border-t border-ctp-surface0 px-4 pt-2 pb-4 lg:hidden"
         >
           {LINKS.map((link) => (
             <Link
@@ -82,8 +82,8 @@ export function Nav() {
               className={clsx(
                 "block rounded-xl px-3 py-2.5 text-[15px] transition",
                 pathname === link.href
-                  ? "bg-white/[0.08] text-white"
-                  : "text-zinc-300 hover:bg-white/[0.04]",
+                  ? "bg-ctp-surface0 text-ctp-text"
+                  : "text-ctp-subtext1 hover:bg-ctp-surface0/60",
               )}
             >
               {link.label}
@@ -91,7 +91,7 @@ export function Nav() {
           ))}
           <a
             href={PORTAL_URL}
-            className="block rounded-xl px-3 py-2.5 text-[15px] text-zinc-300 transition hover:bg-white/[0.04] sm:hidden"
+            className="block rounded-xl px-3 py-2.5 text-[15px] text-ctp-subtext1 transition hover:bg-ctp-surface0/60 sm:hidden"
           >
             Sign in
           </a>
